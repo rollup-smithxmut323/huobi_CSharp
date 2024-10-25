@@ -36,7 +36,7 @@ namespace Huobi.SDK.Example
 
         private static void GetAccountInfo()
         {
-            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var result = accountClient.GetAccountInfoAsync().Result;
@@ -54,7 +54,7 @@ namespace Huobi.SDK.Example
 
         private static void GetAccountBalance()
         {
-            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var result = accountClient.GetAccountBalanceAsync(Config.AccountId).Result;
@@ -93,7 +93,7 @@ namespace Huobi.SDK.Example
 
         private static void GetAccountAssetValuation()
         {
-            var client = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var client = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
             string currency = "USD";
             _logger.Start();
             var result = client.GetAccountAssetValuationAsync("spot", currency).Result;
@@ -111,7 +111,7 @@ namespace Huobi.SDK.Example
 
         private static void TransferAccount()
         {
-            var client = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var client = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
             var request = new TransferAccountRequest
             {
                 fromUser = 125753978,
@@ -140,7 +140,7 @@ namespace Huobi.SDK.Example
 
         private static void GetAccountHistory()
         {
-            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var request = new GetRequest()
@@ -172,7 +172,7 @@ namespace Huobi.SDK.Example
 
         private static void GetAccountLedger()
         {
-            var client = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var client = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             GetRequest request = new GetRequest()
@@ -199,7 +199,7 @@ namespace Huobi.SDK.Example
 
         private static void TransferFromSpotToFuture()
         {
-            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var result = accountClient.TransferFromSpotToFutureAsync("ht", 1).Result;
@@ -225,7 +225,7 @@ namespace Huobi.SDK.Example
 
         private static void TransferFromFutureToSpot()
         {
-            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var accountClient = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var result = accountClient.TransferFromFutureToSpotAsync("ht", 1).Result;
@@ -251,7 +251,7 @@ namespace Huobi.SDK.Example
 
         private static void GetPointBalance()
         {
-            var client = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var client = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             _logger.Start();
             var result = client.GetPointBalanceAsync().Result;
@@ -273,7 +273,7 @@ namespace Huobi.SDK.Example
 
         private static void TransferPoint()
         {
-            var client = new AccountClient(Config.AccessKey, Config.SecretKey);
+            var client = new AccountClient(Config.AccessKey, Config.SecretKey,Config.Sign);
 
             var request = new TransferPointRequest
             {
